@@ -53,6 +53,8 @@ const PAGES = [
   { src: "gallery.html", out: "gallery.html" },
   { src: "contact.html", out: "contact.html" },
   { src: "book.html", out: "book.html" },
+  { src: "privacy-policy.html", out: "privacy-policy.html", lastmod: "2026-12-05" },
+  { src: "terms-and-conditions.html", out: "terms-and-conditions.html", lastmod: "2026-12-05" },
 ];
 
 /** PNG -> WebP. Every one of these changes a reference in the HTML. */
@@ -429,13 +431,15 @@ Sitemap: https://teonoxstudio.com/sitemap.xml
  * from what actually ships. `index.html` is listed as the site root.
  */
 function buildSitemap() {
-  const lastmod = new Date().toISOString().slice(0, 10);
+  const buildDate = new Date().toISOString().slice(0, 10);
   const entries = PAGES.map((p) => {
     // The sitemap must list the clean URLs exactly as links/canonical do.
     const loc =
       p.out === "index.html"
         ? "https://teonoxstudio.com/"
         : `https://teonoxstudio.com/${p.out.replace(/\.html$/, "")}`;
+    // Legal pages carry a fixed content date; everything else follows the build.
+    const lastmod = p.lastmod || buildDate;
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`;
@@ -469,10 +473,10 @@ AddDefaultCharset UTF-8
   RewriteRule ^home-2[.]html$ / [R=301,L]
   RewriteCond %{THE_REQUEST} index[.]html([[:space:]]|[?]) [NC]
   RewriteRule ^index[.]html$ / [R=301,L]
-  RewriteCond %{THE_REQUEST} (about|gallery|contact|book)[.]html([[:space:]]|[?]) [NC]
-  RewriteRule ^(about|gallery|contact|book)[.]html$ /$1 [R=301,L]
-  RewriteCond %{THE_REQUEST} (about|gallery|contact|book)/([[:space:]]|[?]) [NC]
-  RewriteRule ^(about|gallery|contact|book)/$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} (about|gallery|contact|book|privacy-policy|terms-and-conditions)[.]html([[:space:]]|[?]) [NC]
+  RewriteRule ^(about|gallery|contact|book|privacy-policy|terms-and-conditions)[.]html$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} (about|gallery|contact|book|privacy-policy|terms-and-conditions)/([[:space:]]|[?]) [NC]
+  RewriteRule ^(about|gallery|contact|book|privacy-policy|terms-and-conditions)/$ /$1 [R=301,L]
   RewriteCond %{REQUEST_URI} ![.][a-z0-9]+$ [NC]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

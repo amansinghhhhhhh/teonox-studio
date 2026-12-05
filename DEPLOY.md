@@ -47,6 +47,8 @@ public_html/
 ├── gallery.html
 ├── contact.html
 ├── book.html
+├── privacy-policy.html
+├── terms-and-conditions.html
 ├── 404.html
 ├── robots.txt
 ├── .htaccess
@@ -71,7 +73,7 @@ and the unused design-source folders (`Setup Styles/`, `Hero images/`,
 | Step | Detail |
 | --- | --- |
 | Homepage | `home-2.html` → `index.html`, all internal links rewritten |
-| Clean URLs | `/about`, `/gallery`, `/contact`, `/book` — `.htaccess` serves the `.html` file internally and 301-redirects old `.html` URLs |
+| Clean URLs | `/about`, `/gallery`, `/contact`, `/book`, `/privacy-policy`, `/terms-and-conditions` — `.htaccess` serves the `.html` file internally and 301-redirects old `.html` URLs |
 | HTML | minified (whitespace, comments, inline CSS + JS) |
 | Gallery photos | 11 PNGs (~28 MB) → WebP (~2 MB) |
 | Logos | PNG → **lossless** WebP (pixel-identical, smaller) |

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy - Teonox Studio</title>
+<meta name="description" content="How Teonox Studio collects, uses, discloses and protects personal information for studio bookings, recording sessions and creator-space enquiries." />
+<link rel="canonical" href="https://teonoxstudio.com/privacy-policy.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Teonox Studio" />
+<meta property="og:title" content="Privacy Policy - Teonox Studio" />
+<meta property="og:description" content="How Teonox Studio collects, uses, discloses and protects personal information for studio bookings, recording sessions and creator-space enquiries." />
+<meta property="og:url" content="https://teonoxstudio.com/privacy-policy.html" />
+<meta property="og:image" content="https://teonoxstudio.com/images/setup/premium-setup.jpg" />
+<meta property="og:image:alt" content="Premium podcast studio setup at Teonox Studio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Privacy Policy - Teonox Studio" />
+<meta name="twitter:description" content="How Teonox Studio collects, uses, discloses and protects personal information for studio bookings, recording sessions and creator-space enquiries." />
+<meta name="twitter:image" content="https://teonoxstudio.com/images/setup/premium-setup.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Yellowtail&display=swap" />
+<link rel="icon" type="image/png" href="favicon_teonox.png" />
+<link rel="apple-touch-icon" href="favicon_teonox.png" />
+<style>
+  :root{
+    --background:#0C0805;
+    --background-2:#120C07;
+    --card:#1A120B;
+    --card-2:#22170E;
+    --foreground:#FDF6EE;
+    --muted:#B9A795;
+    --muted-2:#8C7A6B;
+    --primary:#FF6A2B;
+    --primary-soft:#FF8A50;
+    --primary-deep:#D8481A;
+    --amber:#FFB27A;
+    --border:rgba(255,255,255,.08);
+    --border-strong:rgba(255,255,255,.14);
+    --radius:1.25rem;
+    --font-display:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+    --font-script:"Yellowtail","Segoe Script","Brush Script MT",cursive;
+    --font-body:"Inter",system-ui,sans-serif;
+    --gradient-orange:linear-gradient(135deg,#FFB27A 0%,#FF8A50 42%,#FF6A2B 70%,#D8481A 100%);
+    --gradient-card:linear-gradient(160deg,rgba(34,23,14,.9),rgba(18,12,7,.85));
+    --shadow-glow:0 30px 80px -20px rgba(255,106,43,.35);
+    --shadow-soft:0 24px 60px -22px rgba(0,0,0,.75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--background);color:var(--foreground);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--primary);color:#120C07}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3,h4{font-family:var(--font-display);line-height:1.08;letter-spacing:-.02em}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 22px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-script);font-weight:400;font-size:1.35rem;letter-spacing:0;text-transform:none;color:var(--primary-soft);line-height:1}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--primary)}
+  .grad-text{color:var(--foreground)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:.98rem;padding:15px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.28s cubic-bezier(.2,.7,.3,1);white-space:nowrap;position:relative;overflow:hidden;isolation:isolate}
+  .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-75%;width:55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .7s cubic-bezier(.2,.7,.3,1);pointer-events:none;z-index:-1}
+  .btn:hover::after{left:135%}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--gradient-orange);color:#fff;text-shadow:0 1px 1px rgba(120,40,0,.22);box-shadow:0 18px 40px -14px rgba(255,106,43,.65)}
+  .btn-primary:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 26px 54px -14px rgba(255,106,43,.9),0 0 30px -2px rgba(255,138,80,.75)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--foreground);border-color:var(--border-strong);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 22px 48px -24px rgba(0,0,0,.8)}
+  header{position:fixed;inset:0 0 auto 0;z-index:60;padding:14px 0;transition:.3s}
+  header.scrolled{padding:8px 0}
+  nav.navbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px 12px 11px 16px;border-radius:20px;transition:.3s}
+  header.scrolled nav.navbar{background:#fff;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-color:rgba(0,0,0,.08);box-shadow:0 22px 50px -26px rgba(0,0,0,.35)}
+  header.scrolled .nav-links a{color:#5A4A3E}
+  header.scrolled .nav-links a:hover{color:#120C07}
+  header.scrolled .nav-links a::after{background:#120C07}
+  header.scrolled .menu-toggle{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);color:#120C07}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand-logo{height:42px;width:auto;display:block}
+  .brand-logo.logo-dark{display:none}
+  header.scrolled .brand-logo.logo-light{display:none}
+  header.scrolled .brand-logo.logo-dark{display:block}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-size:.94rem;font-weight:500;color:var(--muted);position:relative;transition:.2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--foreground);transition:.25s;border-radius:2px}
+  .nav-links a:hover{color:var(--foreground)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{padding:11px 20px;font-size:.9rem}
+  .nav-cta .btn-primary{color:#fff;position:relative;overflow:hidden;isolation:isolate}
+  .nav-cta .btn-primary>*{position:relative;z-index:2}
+  .nav-cta .btn-primary::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-75%;width:55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);transition:left .65s cubic-bezier(.2,.7,.3,1);pointer-events:none;z-index:1}
+  .nav-cta .btn-primary:hover{color:#fff;transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 20px 46px -12px rgba(255,106,43,.95),0 0 30px -2px rgba(255,138,80,.8)}
+  .nav-cta .btn-primary:hover::after{left:135%}
+  .menu-toggle{display:none;width:44px;height:44px;border-radius:12px;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--foreground);cursor:pointer}
+  .menu-toggle svg{width:22px;height:22px}
+  .mobile-menu{position:fixed;inset:82px 16px auto 16px;z-index:55;border-radius:22px;padding:18px;display:none;flex-direction:column;gap:6px;background:rgba(16,11,7,.96);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid var(--border-strong);box-shadow:0 30px 70px -20px rgba(0,0,0,.85)}
+  .mobile-menu.open{display:flex;animation:fadeDown .28s ease}
+  .mobile-menu a{padding:13px 14px;border-radius:12px;font-weight:600;font-family:var(--font-display);color:var(--foreground)}
+  .mobile-menu a:hover{background:rgba(255,255,255,.06);color:var(--foreground)}
+  .mobile-menu .btn{margin-top:8px}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .legal-hero{position:relative;overflow:hidden;padding:150px 0 56px;border-bottom:1px solid var(--border);background:radial-gradient(900px 420px at 12% -10%,rgba(255,106,43,.18),transparent 70%),radial-gradient(700px 360px at 92% 0%,rgba(255,178,122,.10),transparent 72%),var(--background)}
+  .legal-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 76%)}
+  .legal-hero .wrap{position:relative;z-index:1;max-width:980px}
+  .legal-breadcrumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.82rem;color:var(--muted-2);margin-bottom:26px}
+  .legal-breadcrumb a{color:var(--muted);transition:color .2s}
+  .legal-breadcrumb a:hover{color:var(--foreground)}
+  .legal-breadcrumb span[aria-current]{color:var(--foreground)}
+  .legal-hero h1{font-size:clamp(2.5rem,5.4vw,4rem);font-weight:800;margin:14px 0 16px}
+  .legal-lead{max-width:760px;color:var(--muted);font-size:clamp(1rem,2vw,1.14rem);line-height:1.75}
+  .legal-meta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 15px;border-radius:999px;background:rgba(255,106,43,.10);border:1px solid rgba(255,106,43,.28);color:var(--primary-soft);font-family:var(--font-display);font-weight:700;font-size:.8rem;letter-spacing:.02em}
+  .legal-section{padding:64px 0 96px}
+  .legal-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start}
+  .legal-toc{padding:26px;border-radius:22px;background:var(--gradient-card);border:1px solid var(--border);position:sticky;top:100px;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin}
+  .legal-toc h2{font-family:var(--font-display);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--foreground);margin-bottom:16px}
+  .legal-toc ol{list-style:none;display:grid;gap:9px;counter-reset:toc}
+  .legal-toc li{counter-increment:toc}
+  .legal-toc a{display:block;position:relative;padding-left:30px;font-size:.88rem;line-height:1.45;color:var(--muted);transition:color .2s}
+  .legal-toc a::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--font-display);font-size:.7rem;font-weight:800;color:var(--primary-soft)}
+  .legal-toc a:hover{color:var(--foreground)}
+  .legal-card{padding:48px;border-radius:28px;background:var(--gradient-card);border:1px solid var(--border);box-shadow:var(--shadow-soft)}
+  .legal-content>p,.legal-content section>p{color:var(--muted);font-size:1rem;line-height:1.85;margin-bottom:16px}
+  .legal-content section{padding-top:30px;margin-top:30px;border-top:1px solid var(--border);scroll-margin-top:110px}
+  .legal-content section:first-of-type{padding-top:0;margin-top:0;border-top:0}
+  .legal-content h2{display:flex;align-items:baseline;gap:12px;font-size:clamp(1.25rem,2.4vw,1.55rem);font-weight:800;color:var(--foreground);margin-bottom:14px;line-height:1.25}
+  .sec-num{flex:none;font-family:var(--font-display);font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--primary-soft)}
+  .legal-content h3{font-size:1.15rem;font-weight:700;color:var(--foreground);margin:22px 0 10px}
+  .legal-content ul{list-style:none;display:grid;gap:12px;margin:0 0 18px}
+  .legal-content li{position:relative;padding-left:22px;color:var(--muted);font-size:1rem;line-height:1.8}
+  .legal-content li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+  .legal-content strong{color:#efe4d8;font-weight:600}
+  .legal-content a{color:var(--primary-soft);text-decoration:underline;text-underline-offset:3px}
+  .legal-content a:hover{color:var(--foreground)}
+  .legal-intro{font-size:1.08rem!important;color:#efe4d8!important}
+  .legal-contact{margin:22px 0 8px;padding:24px;border-radius:18px;background:rgba(255,106,43,.07);border:1px solid rgba(255,106,43,.25);display:grid;gap:9px}
+  .legal-contact p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.7}
+  .legal-contact strong{color:var(--foreground)}
+  .legal-updated{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);font-size:.9rem;color:var(--muted-2)}
+  footer{border-top:1px solid var(--border);margin-top:40px;background:var(--background-2)}
+  .foot-simple{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:35px 0}
+  .foot-simple p{color:var(--muted);max-width:520px;font-size:.96rem}
+  .socials{display:flex;gap:12px}
+  .socials a{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--border);transition:.25s cubic-bezier(.2,.7,.3,1)}
+  .socials a:hover{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:0 16px 34px -16px rgba(0,0,0,.85)}
+  .socials a svg{width:26px;height:26px;display:block}
+  .foot-simple .socials{justify-content:center}
+  .foot-bottom{border-top:1px solid var(--border);padding:24px 0;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted-2);font-size:.86rem;text-align:center}
+  .foot-bottom a:hover{color:var(--foreground)}
+  .foot-legal{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap}
+  .foot-legal a{color:var(--muted-2);font-size:.86rem;transition:color .2s}
+  .foot-legal a:hover{color:var(--foreground)}
+  .foot-legal a + a{padding-left:18px;border-left:1px solid var(--border)}
+  @media(max-width:1024px){
+    .nav-links{display:none}
+    .menu-toggle{display:grid;padding:10px}
+    .nav-cta .call-txt{display:none}
+    .nav-cta .btn{padding:11px 11px}
+    .legal-layout{grid-template-columns:1fr;gap:28px}
+    .legal-toc{position:static;max-height:none}
+  }
+  @media(max-width:640px){
+    .legal-hero{padding:132px 0 40px}
+    .legal-card{padding:26px 20px;border-radius:20px}
+    .legal-toc{padding:22px}
+    .legal-content h2{font-size:1.3rem}
+    .legal-breadcrumb{font-size:.78rem}
+    .foot-bottom{flex-direction:column;text-align:center}
+    .foot-legal a + a{padding-left:0;border-left:0}
+  }
+</style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="wrap">
+      <nav class="navbar">
+        <a href="home-2.html" class="brand">
+          <img src="logo-white.png" alt="Teonox Studio" class="brand-logo logo-light" />
+          <img src="logo-black.png" alt="Teonox Studio" class="brand-logo logo-dark" />
+        </a>
+        <div class="nav-links">
+          <a href="home-2.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-cta">
+          <a href="book.html" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="call-txt">Book Now</span></a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home-2.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="book.html" class="btn btn-primary mobile-book">Book Now</a>
+  </div>
+
+<main>
+  <section class="legal-hero">
+    <div class="wrap">
+      <nav class="legal-breadcrumb" aria-label="Breadcrumb">
+        <a href="home-2.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Privacy Policy</span>
+      </nav>
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="legal-lead">How we collect, use, disclose and protect personal information.</p>
+      <span class="legal-meta">Last updated: <time datetime="2026-12-05">5th December 2026</time></span>
+    </div>
+  </section>
+
+  <section class="legal-section">
+    <div class="wrap legal-layout">
+      <nav class="legal-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#information-we-may-collect">Information we may collect</a></li>
+          <li><a href="#how-we-use-information">How we use information</a></li>
+          <li><a href="#legal-basis-consent-and-your-choices">Legal basis, consent and your choices</a></li>
+          <li><a href="#cookies-and-similar-technologies">Cookies and similar technologies</a></li>
+          <li><a href="#when-we-may-share-information">When we may share information</a></li>
+          <li><a href="#whatsapp-social-media-and-external-links">WhatsApp, social media and external links</a></li>
+          <li><a href="#recording-sessions-studio-content-and-permissions">Recording sessions, studio content and permissions</a></li>
+          <li><a href="#data-retention">Data retention</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#your-rights-and-requests">Your rights and requests</a></li>
+          <li><a href="#childrens-information">Children's information</a></li>
+          <li><a href="#contact-and-grievance-redressal">Contact and grievance redressal</a></li>
+          <li><a href="#changes-to-this-privacy-policy">Changes to this Privacy Policy</a></li>
+        </ol>
+      </nav>
+      <article class="legal-card">
+        <div class="legal-content">
+        <p class="legal-intro">This Privacy Policy explains how Teonox Studio collects and uses personal information when you visit teonoxstudio.com, contact us, enquire about a booking, hire our podcast / creator studio or classroom space, or otherwise interact with us.</p>
+        <p>Teonox Studio operates from Office No. 13, 4th Floor, Revolution Mall, Kothrud, Pune – 411038, Maharashtra, India. In this Policy, &ldquo;Teonox Studio&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; refer to the operator of the studio.</p>
+        <section id="information-we-may-collect">
+          <h2><span class="sec-num">01</span> Information we may collect</h2>
+          <p>Depending on how you interact with us, we may collect the following categories of information:</p>
+          <ul>
+            <li><strong>Contact and identity details:</strong> name, email address, mobile number, organisation / business name and other details you choose to provide.</li>
+            <li><strong>Enquiry and booking details:</strong> preferred date and time, session duration, type of shoot or event, number of attendees, setup preferences, technical requirements, booking history and communications with us.</li>
+            <li><strong>Payment and transaction details:</strong> amount, payment status, transaction reference, invoice details and billing information. Card, UPI or other payment credentials are generally handled by the relevant payment service provider; we do not intend to collect or store full payment credentials.</li>
+            <li><strong>Website and device information:</strong> IP address, browser type, device information, pages viewed, approximate usage data, referral information and cookie or similar technology data, where enabled.</li>
+            <li><strong>Support and communication information:</strong> messages, feedback, complaints, and information shared through email, telephone, website forms or WhatsApp.</li>
+            <li><strong>Media and content:</strong> photographs, audio, video or other material only where you voluntarily provide it, ask us to handle it, or it is captured as part of an expressly agreed service or lawful security process.</li>
+          </ul>
+        </section>
+        <section id="how-we-use-information">
+          <h2><span class="sec-num">02</span> How we use information</h2>
+          <p>We use personal information for legitimate business purposes, including:</p>
+          <ul>
+            <li>Responding to enquiries and providing quotations, availability information and customer support.</li>
+            <li>Creating, confirming, managing and administering studio or classroom bookings.</li>
+            <li>Processing payments, issuing invoices, maintaining accounts and handling refunds or disputes.</li>
+            <li>Communicating booking updates, session instructions, service changes and important notices.</li>
+            <li>Providing requested recording, production, editing, file-transfer or related services where included in the booking.</li>
+            <li>Maintaining the safety, security and proper operation of our premises, systems and equipment.</li>
+            <li>Operating, maintaining, troubleshooting and improving our website, services and customer experience.</li>
+            <li>Complying with legal obligations, enforcing our agreements, preventing fraud or misuse, and establishing or defending legal claims.</li>
+            <li>Sending promotional or marketing communications where permitted and, where required, with your consent. You can opt out of marketing communications at any time.</li>
+          </ul>
+        </section>
+        <section id="legal-basis-consent-and-your-choices">
+          <h2><span class="sec-num">03</span> Legal basis, consent and your choices</h2>
+          <p>We process personal information in accordance with applicable Indian law. Where consent is required, we will seek it for the stated purpose. You may withdraw consent by contacting us using the details in Section 12; withdrawal will not affect processing already carried out lawfully before withdrawal.</p>
+          <p>Some information is necessary to respond to an enquiry, confirm a booking, provide a service, process payment or meet a legal requirement. If you do not provide such information, we may be unable to provide the requested service.</p>
+        </section>
+        <section id="cookies-and-similar-technologies">
+          <h2><span class="sec-num">04</span> Cookies and similar technologies</h2>
+          <p>Our website may use cookies or similar technologies to support essential website functions, remember preferences, understand website usage, improve performance and, if enabled, support analytics or advertising.</p>
+          <p>You can manage cookies through your browser settings and any cookie preference tool made available on the website. Disabling certain cookies may affect website functionality. The specific cookies used may depend on the website platform and third-party services active at the time of your visit.</p>
+        </section>
+        <section id="when-we-may-share-information">
+          <h2><span class="sec-num">05</span> When we may share information</h2>
+          <p>We do not sell personal information as a standalone commercial product. We may share information only as reasonably necessary for the purposes described in this Policy, including with:</p>
+          <ul>
+            <li>Service providers supporting website hosting, website maintenance, booking administration, communications, analytics, payment processing, cloud storage, IT support or customer service.</li>
+            <li>Payment providers and financial institutions to process transactions, verify payment status, prevent fraud and resolve payment disputes.</li>
+            <li>Professional advisers, auditors, insurers and legal representatives where reasonably required.</li>
+            <li>Government authorities, regulators, law-enforcement agencies or courts where disclosure is required or permitted by law.</li>
+            <li>A successor or relevant transaction party in connection with a merger, restructuring, transfer or sale of all or part of the business, subject to appropriate safeguards.</li>
+          </ul>
+          <p>Service providers may process information on our behalf under their own terms and privacy notices. We seek to use appropriate contractual and organisational safeguards for such sharing.</p>
+        </section>
+        <section id="whatsapp-social-media-and-external-links">
+          <h2><span class="sec-num">06</span> WhatsApp, social media and external links</h2>
+          <p>If you contact us through WhatsApp, Instagram or another third-party platform, your interaction is also governed by that platform's terms and privacy policy. We do not control how those platforms collect or use information.</p>
+          <p>Our website may contain links to third-party websites or services, including map, social media or payment services. We are not responsible for the privacy practices, content or security of external websites. Please review their privacy notices before providing information.</p>
+        </section>
+        <section id="recording-sessions-studio-content-and-permissions">
+          <h2><span class="sec-num">07</span> Recording sessions, studio content and permissions</h2>
+          <p>Content created during a Client's studio session is primarily controlled by the Client, subject to the booking agreement and applicable law. The Client is responsible for informing participants and obtaining all permissions and releases required for recording and publishing their voices, images, performances and statements.</p>
+          <p>Teonox Studio will access, handle, transfer or retain session recordings only where needed to provide an agreed service, respond to a request, maintain security, comply with law or protect legal rights. We will not use identifiable Client recordings or likenesses for our own promotional purposes unless we have obtained separate permission or another lawful basis applies.</p>
+          <p>Any security monitoring at the premises, if used, will be conducted subject to applicable law and appropriate notices. Security footage is not the same as the Client's production recording.</p>
+        </section>
+        <section id="data-retention">
+          <h2><span class="sec-num">08</span> Data retention</h2>
+          <p>We retain personal information only for as long as reasonably necessary for the purpose for which it was collected, including to manage bookings, provide services, maintain business and tax records, resolve disputes, enforce agreements and comply with legal obligations.</p>
+          <p>Retention periods may vary depending on the type of information and the circumstances. Where information is no longer required, we will take reasonable steps to delete it, anonymise it or securely dispose of it, subject to legal and operational requirements.</p>
+        </section>
+        <section id="security">
+          <h2><span class="sec-num">09</span> Security</h2>
+          <p>We use reasonable technical, administrative and organisational measures designed to protect personal information against unauthorised access, disclosure, alteration, loss or misuse. No website, internet transmission or storage system can be guaranteed to be completely secure.</p>
+          <p>Please avoid sending sensitive payment credentials or unnecessary confidential information through ordinary email, website forms or messaging applications. If you believe your information has been exposed in connection with our services, contact us promptly.</p>
+        </section>
+        <section id="your-rights-and-requests">
+          <h2><span class="sec-num">10</span> Your rights and requests</h2>
+          <p>Subject to applicable law and its commencement, you may have rights relating to your personal information, including the right to request access to information about processing, correction or updating of inaccurate information, erasure where applicable, withdrawal of consent, grievance redressal and nomination of another person to exercise rights in specified circumstances.</p>
+          <p>To make a request, please contact us using the details in Section 12. We may need to verify your identity and booking details before acting on a request. Certain records may need to be retained where required by law or for legitimate legal purposes.</p>
+        </section>
+        <section id="childrens-information">
+          <h2><span class="sec-num">11</span> Children's information</h2>
+          <p>Our services and studio facilities are not intended to be independently booked by children. A parent or lawful guardian should make bookings and supervise minors attending a session. We do not knowingly seek to collect children's personal information except where it is necessary for a booking or service and handled with the permissions and safeguards required by applicable law.</p>
+        </section>
+        <section id="contact-and-grievance-redressal">
+          <h2><span class="sec-num">12</span> Contact and grievance redressal</h2>
+          <p>For questions about this Policy, requests relating to personal information, consent withdrawal or privacy complaints, contact the person responsible for privacy matters at Teonox Studio:</p>
+          <div class="legal-contact">
+            <p><strong>Business:</strong> Teonox Studio</p>
+            <p><strong>Privacy contact:</strong> Email: <a href="mailto:teonoxstudio@gmail.com">teonoxstudio@gmail.com</a></p>
+            <p><strong>Telephone:</strong> <a href="tel:+916292066000">+91 62920 66000</a></p>
+            <p><strong>Postal address:</strong> Office No. 13, 4th Floor, Revolution Mall, Kothrud, Pune – 411038, Maharashtra, India</p>
+          </div>
+        </section>
+        <section id="changes-to-this-privacy-policy">
+          <h2><span class="sec-num">13</span> Changes to this Privacy Policy</h2>
+          <p>We may update this Policy from time to time to reflect changes in our services, website, technology or applicable law. The updated version will be published on teonoxstudio.com with a revised effective date. Please review this page periodically.</p>
+        </section>
+        <p class="legal-updated">Last Updated on: 5th December 2026</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-simple">
+        <a href="home-2.html" class="brand"><img src="logo-white.png" alt="Teonox Studio" class="brand-logo" style="height:54px" /></a>
+        <p>Premium ready-to-shoot podcast &amp; creator studio in Kothrud, Pune.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/teonoxstudio" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igGrad)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 01-2.88 0 1.44 1.44 0 012.88 0z"/></svg></a>
+          <a href="https://www.youtube.com/@teonoxofficial" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61595385688220" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
+          <a href="https://wa.me/916292066000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Teonox Studio. All rights reserved.</span>
+        <nav class="foot-legal" aria-label="Legal">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms and Conditions</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
+    onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+    const menu = document.getElementById('mobileMenu');
+    document.getElementById('menuToggle').addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+</body>
+</html>

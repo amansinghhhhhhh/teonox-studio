@@ -26,6 +26,8 @@ const ROOT = SOURCE ? HERE : path.join(HERE, "dist");
 const MODE = SOURCE ? "source" : "dist";
 // In source mode the homepage file is named home-2.html
 const INDEX_ALIASES = SOURCE ? ["home-2.html", "index.html"] : ["index.html", "index.htm"];
+// Clean URLs mirror the .htaccess redirects that build.mjs writes.
+const CLEAN_PAGES = ["/about", "/gallery", "/contact", "/book", "/privacy-policy", "/terms-and-conditions"];
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -78,7 +80,6 @@ function handle(req, res) {
 
   // --- Clean URLs (mirrors the .htaccess rules that build.mjs writes) ---
   //   /about.html -> 301 /about ; /about/ -> 301 /about ; /about -> about.html
-  const CLEAN_PAGES = ["/about", "/gallery", "/contact", "/book"];
   const cleanBase = urlPath.replace(/\.html$/, "").replace(/\/$/, "");
   if (CLEAN_PAGES.includes(cleanBase)) {
     if (urlPath !== cleanBase) {
@@ -145,8 +146,8 @@ server.listen(PORT, () => {
   const base = `http://localhost:${PORT}`;
   console.log(`\n  Serving ${MODE === "source" ? "SOURCE files" : "dist/"} at ${base}\n`);
   console.log(`    ${base}/                 -> homepage`);
-  for (const p of ["about", "gallery", "contact", "book"]) {
-    console.log(`    ${base}/${p}`);
+  for (const p of CLEAN_PAGES) {
+    console.log(`    ${base}${p}`);
   }
   console.log(`\n  (Ctrl+C to stop)\n`);
 });

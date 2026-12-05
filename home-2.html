@@ -737,6 +737,11 @@
   .foot-simple p{color:var(--muted);max-width:520px;font-size:.96rem}
   .foot-simple .socials{justify-content:center}
   .foot-bottom{justify-content:center;text-align:center}
+  .foot-legal{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap}
+  .foot-legal a{color:var(--muted-2);font-size:.86rem;transition:color .2s}
+  .foot-legal a:hover{color:var(--foreground)}
+  .foot-legal a + a{padding-left:18px;border-left:1px solid var(--border)}
+  @media(max-width:640px){.foot-legal a + a{padding-left:0;border-left:0}}
   /* ---------- SECTION CORNER DECOR ---------- */
   .deco{position:absolute;z-index:0;pointer-events:none;user-select:none;display:block}
   .deco-slate{top:26px;left:26px;width:clamp(92px,10.5vw,164px);rotate:-14deg;opacity:.72;filter:drop-shadow(0 20px 36px rgba(0,0,0,.6))}
@@ -1250,6 +1255,10 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Teonox Studio. All rights reserved.</span>
+      <nav class="foot-legal" aria-label="Legal">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms and Conditions</a>
+      </nav>
     </div>
   </div>
 </footer>
