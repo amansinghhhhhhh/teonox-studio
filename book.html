@@ -1032,9 +1032,6 @@
 
   const MAX_PEOPLE = 20;
   const NOTES_MAX = 500;
-  const touched = {name:false, phone:false, email:false, people:false, notes:false};
-  let detailsMode = null; // 'blur' | 'submit'
-  let liveFocus = null;   // the field currently being edited (for live blur+recheck)
 
   function nameError(v){
     const t = v.trim().replace(/\s+/g, ' ');
@@ -1120,18 +1117,21 @@
     if(key === 'people') $('peopleStepper').classList.toggle('is-invalid', show);
   }
 
-  function validateField(key, opts){
-    const msg = fieldMsg(key);
-    const show = (opts && opts.force) || touched[key];
-    if(show) setFieldError(key, msg);
-    return !msg;
+  function clearFieldError(key){ setFieldError(key, ''); }
+
+  function clearDetailsErrors(){
+    ['name','phone','email','people','notes'].forEach(clearFieldError);
   }
 
-  function validateDetails(force){
+  function validateDetails(){
+    // Submit-only: show all field errors together.
     const keys = ['name','phone','email','people','notes'];
-    if(force) keys.forEach(k => { touched[k] = true; });
     let ok = true;
-    keys.forEach(k => { if(!validateField(k, {force: !!force})) ok = false; });
+    keys.forEach(k => {
+      const msg = fieldMsg(k);
+      setFieldError(k, msg);
+      if(msg) ok = false;
+    });
     return ok;
   }
 
@@ -1170,14 +1170,6 @@
   }
   function hideBlock(el){ if(!el.hidden) el.hidden = true; }
 
-  function detailsInteracted(){
-    return detailsMode === 'submit' || touched.name || touched.phone || touched.email || touched.people || touched.notes
-      || dirty.name || dirty.phone || dirty.email || dirty.people || dirty.notes;
-  }
-  function detailsErrorsVisible(){
-    return detailsMode === 'submit' || touched.name || touched.phone || touched.email || touched.people || touched.notes;
-  }
-
   function update(){
     if(state.submitted) return; // thank-you state ke baad form updates band
     const p = pkg(), t = totals(), v = validateAll();
@@ -1200,12 +1192,11 @@
     btn.textContent = v.ok ? 'Submit booking request' : v.cta;
     btn.classList.toggle('is-ready', !!v.ok);
     btn.classList.toggle('is-pending', !v.ok);
-    let note = v.ok ? 'We’ll save your details and our team will contact you shortly.' : v.msg;
-    // Keep the note non-aggressive until the user has actually blurred an invalid
-    // field or attempted submit (typing alone shouldn't surface error messages).
-    if(!v.ok && v.where === 'details' && !detailsErrorsVisible()){
-      note = 'Add your details to reserve this slot. We’ll confirm the booking on WhatsApp/call.';
-    }
+    // Summary note stays neutral/action-focused; never shows field-specific errors before submit.
+    let note;
+    if(v.ok) note = 'We’ll save your details and our team will contact you shortly.';
+    else if(v.where === 'details') note = 'Add your details, then submit your booking request.';
+    else note = v.msg;
     $('bkNote').textContent = note;
   }
 
@@ -1218,8 +1209,8 @@
   function setPeopleValue(next){
     const n = Math.max(1, Math.min(MAX_PEOPLE, next));
     $('bkPeople').value = String(n);
-    touched.people = true;
-    validateField('people', {force:true});
+    // Submit-only validation: no errors shown on stepper click; keep UI in sync.
+    clearFieldError('people');
     syncPeopleStepper();
     update();
   }
@@ -1234,48 +1225,21 @@
     setPeopleValue(n + 1);
   });
 
-  const dirty = {name:false, phone:false, email:false, people:false, notes:false};
-
-  function bindField(key, id, events){
-    const el = $(id);
-    events.forEach(evt => el.addEventListener(evt, () => {
-      if(evt === 'focusin'){
-        liveFocus = key;
-        return; // never mark touched / show errors on focus alone
-      }
-
-      if(evt === 'focusout'){
-        liveFocus = null;
-        // Show error on blur only if the user actually interacted (typed/changed)
-        // or the form was already submitted.
-        if(detailsMode === 'submit' || dirty[key]){
-          touched[key] = true;
-          detailsMode = (detailsMode === 'submit') ? 'submit' : 'blur';
-          validateField(key, {force:true});
-        }
-        if(key === 'people') syncPeopleStepper();
-        update();
-        return;
-      }
-
-      // input/change = real interaction
-      dirty[key] = true;
-      if(detailsMode !== 'submit') detailsMode = 'blur';
-      // Live re-check only after the field has been touched/submitted,
-      // so errors clear immediately as the user fixes them (but don't appear on first keystroke).
-      if(touched[key] || detailsMode === 'submit'){
-        validateField(key, {force:true});
-      }
+  // Submit-only validation: keep fields clean on load/blur/input; clear stale
+  // submit errors as the user edits, without rendering new ones until submit.
+  ['bkName','bkPhone','bkEmail','bkPeople','bkNotes'].forEach(id => {
+    const key = {bkName:'name',bkPhone:'phone',bkEmail:'email',bkPeople:'people',bkNotes:'notes'}[id];
+    $(id).addEventListener('input', () => {
+      clearFieldError(key);
       if(key === 'people') syncPeopleStepper();
       update();
-    }));
-  }
-
-  bindField('name', 'bkName', ['focusin','input','focusout']);
-  bindField('phone', 'bkPhone', ['focusin','input','focusout']);
-  bindField('email', 'bkEmail', ['focusin','input','change','focusout']);
-  bindField('people', 'bkPeople', ['focusin','input','change','focusout']);
-  bindField('notes', 'bkNotes', ['focusin','input','focusout']);
+    });
+    $(id).addEventListener('change', () => {
+      clearFieldError(key);
+      if(key === 'people') syncPeopleStepper();
+      update();
+    });
+  });
   syncPeopleStepper();
 
   function scrollToBlock(id){
@@ -1289,16 +1253,21 @@
   }
 
   $('bkAction').addEventListener('click', () => {
-    detailsMode = 'submit';
-    validateDetails(true);
+    clearDetailsErrors();
     const v = validateAll();
     if(v.ok){ submitBooking(); return; }
+    // Show errors only after submit attempt.
+    if(v.where === 'details'){
+      validateDetails();
+      // keep summary note action-focused (not a field error message)
+      $('bkNote').textContent = 'Please fix the highlighted fields, then submit your booking request.';
+      scrollToBlock('details');
+      setTimeout(() => { focusFirstInvalidDetail(); }, 450);
+      return;
+    }
     $('bkNote').textContent = v.msg;
     if(v.where === 'packages'){ scrollToBlock('packages'); return; }
     scrollToBlock(v.where);
-    if(v.where === 'details'){
-      setTimeout(() => { focusFirstInvalidDetail(); }, 450);
-    }
   });
 
   function leadPayload(){
