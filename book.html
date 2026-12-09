@@ -1174,7 +1174,11 @@
     if(state.submitted) return; // thank-you state ke baad form updates band
     const p = pkg(), t = totals(), v = validateAll();
     if(p) showBlock($('bookingArea')); else hideBlock($('bookingArea'));
-    if(p && state.date && state.hour !== null) showBlock($('details')); else hideBlock($('details'));
+    const detailsEl = $('details');
+    const detailsWasHidden = detailsEl.hidden;
+    if(p && state.date && state.hour !== null) showBlock(detailsEl); else hideBlock(detailsEl);
+    // When the details section first appears it must be completely neutral.
+    if(detailsWasHidden && !detailsEl.hidden) clearDetailsErrors();
     $('sumName').textContent = p ? p.name : 'Choose a package';
     $('sumName').classList.toggle('muted', !p);
     $('sumTag').textContent = p ? p.tag : 'Studio booking';
@@ -1253,18 +1257,33 @@
   }
 
   $('bkAction').addEventListener('click', () => {
-    clearDetailsErrors();
     const v = validateAll();
-    if(v.ok){ submitBooking(); return; }
-    // Show errors only after submit attempt.
-    if(v.where === 'details'){
-      validateDetails();
-      // keep summary note action-focused (not a field error message)
-      $('bkNote').textContent = 'Please fix the highlighted fields, then submit your booking request.';
-      scrollToBlock('details');
-      setTimeout(() => { focusFirstInvalidDetail(); }, 450);
+
+    // All checks pass -> this is a real submission attempt.
+    if(v.ok){
+      if(!validateDetails()){
+        $('bkNote').textContent = 'Please fix the highlighted fields, then submit your booking request.';
+        scrollToBlock('details');
+        setTimeout(() => { focusFirstInvalidDetail(); }, 450);
+        return;
+      }
+      clearDetailsErrors();
+      submitBooking();
       return;
     }
+
+    // Button is "Add your details": only reveal/scroll into the details section.
+    // Never validate, show field errors, or submit from here.
+    if(v.where === 'details'){
+      clearDetailsErrors();
+      $('bkNote').textContent = 'Add your details, then submit your booking request.';
+      scrollToBlock('details');
+      const firstEmpty = ['bkName','bkPhone'].find(id => !$(id).value.trim()) || 'bkName';
+      setTimeout(() => { $(firstEmpty).focus({preventScroll:true}); }, 450);
+      return;
+    }
+
+    // Earlier steps (package / schedule): guide the user there, still no field validation.
     $('bkNote').textContent = v.msg;
     if(v.where === 'packages'){ scrollToBlock('packages'); return; }
     scrollToBlock(v.where);
