@@ -364,12 +364,33 @@
   @keyframes attention{0%,100%{box-shadow:0 40px 90px -70px rgba(0,0,0,.95)}35%{box-shadow:0 0 0 3px rgba(255,106,43,.28),0 40px 90px -70px rgba(0,0,0,.95)}}
 
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .form-grid label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:#B9A795}
+  .form-grid label,.form-grid .field{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:#B9A795}
   .form-grid .full{grid-column:1/-1}
-  .form-grid input,.form-grid textarea{width:100%;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 13px;font:400 16px var(--font-body);color:#FDF6EE;background:rgba(255,255,255,.04);resize:vertical;transition:.2s}
+  .form-grid input,.form-grid textarea{width:100%;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 13px;font:400 16px var(--font-body);color:#F5ECE3;background:rgba(255,255,255,.03);transition:border-color .18s,box-shadow .18s,background .18s}
   .form-grid input::placeholder,.form-grid textarea::placeholder{color:#7E6E60}
-  .form-grid input:focus,.form-grid textarea:focus{outline:none;border-color:rgba(255,106,43,.65);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(255,106,43,.13)}
+  .form-grid input:hover,.form-grid textarea:hover{border-color:rgba(255,255,255,.22)}
+  .form-grid input:focus,.form-grid textarea:focus{outline:none;border-color:rgba(255,106,43,.65);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(255,106,43,.12)}
+  .form-grid input.is-invalid,.form-grid textarea.is-invalid{border-color:rgba(255,122,106,.85);background:rgba(255,122,106,.04);box-shadow:0 0 0 3px rgba(255,122,106,.10)}
+  .form-grid input.is-invalid:focus,.form-grid textarea.is-invalid:focus{border-color:rgba(255,122,106,.95);box-shadow:0 0 0 3px rgba(255,122,106,.14)}
   .form-grid .hint{color:#FF9E7A;font-weight:500;font-size:.76rem}
+  .field-error{min-height:1.1em;margin-top:2px;color:#FF9E8A;font-size:.74rem;line-height:1.45;font-weight:500}
+  .field-error:empty{min-height:0;margin-top:0}
+  /* Number stepper (theme-matched, hides native spinners) */
+  .num-stepper{display:flex;align-items:stretch;width:100%;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.03);transition:border-color .18s,box-shadow .18s,background .18s}
+  .num-stepper:hover{border-color:rgba(255,255,255,.22)}
+  .num-stepper:focus-within{border-color:rgba(255,106,43,.65);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(255,106,43,.12)}
+  .num-stepper.is-invalid{border-color:rgba(255,122,106,.85);background:rgba(255,122,106,.04);box-shadow:0 0 0 3px rgba(255,122,106,.10)}
+  .num-stepper.is-invalid:focus-within{border-color:rgba(255,122,106,.95);box-shadow:0 0 0 3px rgba(255,122,106,.14)}
+  .num-stepper input{flex:1 1 auto;min-width:0;width:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;padding:12px 8px;font:600 16px var(--font-body);color:#F5ECE3;-moz-appearance:textfield;appearance:textfield}
+  .num-stepper input:hover,.num-stepper input:focus,.num-stepper input.is-invalid{border:0;box-shadow:none;background:transparent}
+  .num-stepper input::-webkit-outer-spin-button,.num-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .step-btn{flex:0 0 46px;display:inline-flex;align-items:center;justify-content:center;border:0;background:rgba(255,255,255,.04);color:#F0DCCB;font:500 22px/1 var(--font-body);cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;user-select:none;-webkit-tap-highlight-color:transparent}
+  .step-btn:hover{background:rgba(255,106,43,.14);color:var(--primary-soft)}
+  .step-btn:active{background:rgba(255,106,43,.22)}
+  .step-btn:focus-visible{outline:2px solid rgba(255,106,43,.8);outline-offset:-2px;z-index:1}
+  .step-btn.minus{border-right:1px solid rgba(255,255,255,.10)}
+  .step-btn.plus{border-left:1px solid rgba(255,255,255,.10)}
+  .step-btn[disabled]{opacity:.45;cursor:not-allowed}
 
   .i3d{display:block;width:60px;height:60px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
   .bk-summary{position:sticky;top:98px;background:linear-gradient(165deg,#241810 0%,#140E09 55%,#0F0A07 100%);color:#FDF6EE;border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:26px;box-shadow:0 44px 90px -55px rgba(0,0,0,.95);overflow:hidden}
@@ -593,11 +614,35 @@
               <p>We only use these details to reserve your slot and contact you about your booking.</p>
             </div>
             <div class="form-grid">
-              <label>Full name<input id="bkName" type="text" autocomplete="name" placeholder="Your name" /></label>
-              <label>Phone / WhatsApp<input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 00000 00000" aria-describedby="phoneHint" /><small class="hint" id="phoneHint" hidden>Enter at least 10 digits.</small></label>
-              <label>Email (optional)<input id="bkEmail" type="email" autocomplete="email" placeholder="you@email.com" /></label>
-              <label>Number of people<input id="bkPeople" type="number" min="1" value="2" /></label>
-              <label class="full">Anything we should prepare? (optional)<textarea id="bkNotes" rows="3" placeholder="Mics, teleprompter, backdrop, topic of the shoot"></textarea></label>
+              <div class="field">
+                <label for="bkName">Full name</label>
+                <input id="bkName" type="text" autocomplete="name" placeholder="Your name" aria-describedby="bkNameErr" />
+                <small class="field-error" id="bkNameErr" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="bkPhone">Phone / WhatsApp</label>
+                <input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 00000 00000" aria-describedby="bkPhoneErr" />
+                <small class="field-error" id="bkPhoneErr" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="bkEmail">Email (optional)</label>
+                <input id="bkEmail" type="email" autocomplete="email" placeholder="you@email.com" aria-describedby="bkEmailErr" />
+                <small class="field-error" id="bkEmailErr" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="bkPeople">Number of people</label>
+                <div class="num-stepper" id="peopleStepper">
+                  <button type="button" class="step-btn minus" id="peopleMinus" data-step="-1" aria-label="Remove one person">&minus;</button>
+                  <input id="bkPeople" type="number" min="1" max="20" step="1" value="2" inputmode="numeric" aria-describedby="bkPeopleErr" />
+                  <button type="button" class="step-btn plus" id="peoplePlus" data-step="1" aria-label="Add one person">+</button>
+                </div>
+                <small class="field-error" id="bkPeopleErr" aria-live="polite"></small>
+              </div>
+              <div class="field full">
+                <label for="bkNotes">Anything we should prepare? (optional)</label>
+                <textarea id="bkNotes" rows="3" maxlength="500" placeholder="Mics, teleprompter, backdrop, topic of the shoot" aria-describedby="bkNotesErr"></textarea>
+                <small class="field-error" id="bkNotesErr" aria-live="polite"></small>
+              </div>
             </div>
           </section>
         </div>
@@ -985,7 +1030,122 @@
   $('prevMonth').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderCalendar(); });
   $('nextMonth').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderCalendar(); });
 
-  const phoneOk = () => $('bkPhone').value.replace(/\D/g,'').length >= 10;
+  const MAX_PEOPLE = 20;
+  const NOTES_MAX = 500;
+  const touched = {name:false, phone:false, email:false, people:false, notes:false};
+  let detailsMode = null; // 'blur' | 'submit'
+  let liveFocus = null;   // the field currently being edited (for live blur+recheck)
+
+  function nameError(v){
+    const t = v.trim().replace(/\s+/g, ' ');
+    if(!t) return 'Enter your full name.';
+    if(t.length < 2) return 'Name should be at least 2 characters.';
+    if(!/\p{L}/u.test(t)) return 'Enter a real name (letters, not just numbers or symbols).';
+    if(!/^[\p{L}][\p{L}\s'.-]*$/u.test(t)) return 'Use letters, spaces, apostrophes or hyphens only.';
+    const letters = (t.match(/\p{L}/gu) || []).length;
+    if(letters < 2) return 'Please enter your full name.';
+    return '';
+  }
+
+  function phoneDigits(raw){
+    let d = raw.replace(/\D/g, '');
+    if(d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    if(d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    return d;
+  }
+  function phoneError(v){
+    const raw = v.trim();
+    if(!raw) return 'Enter your phone or WhatsApp number.';
+    const d = phoneDigits(raw);
+    if(d.length !== 10) return 'Enter a valid 10-digit Indian mobile number (e.g. 9876543210).';
+    if(!/^[6-9]\d{9}$/.test(d)) return 'Enter a valid Indian mobile number starting with 6, 7, 8, or 9.';
+    if(/^(\d)\1{9}$/.test(d)) return 'Enter a real mobile number (not repeated digits).';
+    return '';
+  }
+
+  function emailError(v){
+    const t = v.trim();
+    if(!t) return '';
+    if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(t)) {
+      return 'Enter a valid email address (e.g. you@example.com).';
+    }
+    return '';
+  }
+
+  function peopleError(v){
+    const raw = String(v).trim();
+    if(!raw) return 'Enter the number of people (at least 1).';
+    if(!/^\d+$/.test(raw)) return 'Enter a whole number (no decimals).';
+    const n = Number(raw);
+    if(!Number.isInteger(n) || n < 1) return 'Number of people must be at least 1.';
+    if(n > MAX_PEOPLE) return 'For groups larger than ' + MAX_PEOPLE + ', please mention it in the notes or contact us.';
+    return '';
+  }
+
+  function notesError(v){
+    const t = v || '';
+    if(t.length > NOTES_MAX) return 'Please keep this under ' + NOTES_MAX + ' characters (' + t.length + '/' + NOTES_MAX + ').';
+    return '';
+  }
+
+  function fieldValue(key){
+    if(key === 'name') return $('bkName').value;
+    if(key === 'phone') return $('bkPhone').value;
+    if(key === 'email') return $('bkEmail').value;
+    if(key === 'people') return $('bkPeople').value;
+    return $('bkNotes').value;
+  }
+  function fieldMsg(key){
+    if(key === 'name') return nameError(fieldValue(key));
+    if(key === 'phone') return phoneError(fieldValue(key));
+    if(key === 'email') return emailError(fieldValue(key));
+    if(key === 'people') return peopleError(fieldValue(key));
+    return notesError(fieldValue(key));
+  }
+  function fieldEl(key){
+    return {name:$('bkName'), phone:$('bkPhone'), email:$('bkEmail'), people:$('bkPeople'), notes:$('bkNotes')}[key];
+  }
+  function fieldErrEl(key){
+    return {name:$('bkNameErr'), phone:$('bkPhoneErr'), email:$('bkEmailErr'), people:$('bkPeopleErr'), notes:$('bkNotesErr')}[key];
+  }
+
+  function setFieldError(key, msg){
+    const el = fieldEl(key), err = fieldErrEl(key);
+    const show = !!msg;
+    if(err) err.textContent = msg || '';
+    if(el){
+      el.classList.toggle('is-invalid', show);
+      el.setAttribute('aria-invalid', show ? 'true' : 'false');
+    }
+    if(key === 'people') $('peopleStepper').classList.toggle('is-invalid', show);
+  }
+
+  function validateField(key, opts){
+    const msg = fieldMsg(key);
+    const show = (opts && opts.force) || touched[key];
+    if(show) setFieldError(key, msg);
+    return !msg;
+  }
+
+  function validateDetails(force){
+    const keys = ['name','phone','email','people','notes'];
+    if(force) keys.forEach(k => { touched[k] = true; });
+    let ok = true;
+    keys.forEach(k => { if(!validateField(k, {force: !!force})) ok = false; });
+    return ok;
+  }
+
+  function focusFirstInvalidDetail(){
+    const order = ['name','phone','people','email','notes'];
+    for(const k of order){
+      if(fieldMsg(k)){
+        const el = fieldEl(k);
+        if(el) el.focus({preventScroll:true});
+        return k;
+      }
+    }
+    return null;
+  }
 
   function validateAll(){
     const p = pkg();
@@ -993,8 +1153,11 @@
     if(!state.date) return {ok:false, where:'schedule', cta:'Pick a date', msg:'Choose an open date on the calendar.'};
     if(state.hour===null) return {ok:false, where:'schedule', cta:'Pick a start time', msg:'Pick a start time for your session.'};
     if(!startsFor(state.date, duration()).includes(state.hour)) return {ok:false, where:'schedule', cta:'Pick a start time', msg:'That time is no longer open — pick another one.'};
-    if(!$('bkName').value.trim()) return {ok:false, where:'details', cta:'Add your details', msg:'Add your full name to continue.'};
-    if(!phoneOk()) return {ok:false, where:'details', cta:'Add your details', msg:'Add a 10-digit phone / WhatsApp number.'};
+    if(nameError($('bkName').value)) return {ok:false, where:'details', cta:'Add your details', msg:nameError($('bkName').value)};
+    if(phoneError($('bkPhone').value)) return {ok:false, where:'details', cta:'Add your details', msg:phoneError($('bkPhone').value)};
+    if(emailError($('bkEmail').value)) return {ok:false, where:'details', cta:'Check your email', msg:emailError($('bkEmail').value)};
+    if(peopleError($('bkPeople').value)) return {ok:false, where:'details', cta:'Check group size', msg:peopleError($('bkPeople').value)};
+    if(notesError($('bkNotes').value)) return {ok:false, where:'details', cta:'Shorten your note', msg:notesError($('bkNotes').value)};
     return {ok:true};
   }
 
@@ -1032,16 +1195,64 @@
     $('bkNote').textContent = v.ok ? 'We’ll save your details and our team will contact you shortly.' : v.msg;
   }
 
-  function phoneHint(){
-    const v = $('bkPhone').value;
-    $('phoneHint').hidden = !v || phoneOk();
+  function syncPeopleStepper(){
+    const raw = $('bkPeople').value.trim();
+    const n = /^\d+$/.test(raw) ? Number(raw) : NaN;
+    $('peopleMinus').disabled = Number.isFinite(n) ? n <= 1 : false;
+    $('peoplePlus').disabled = Number.isFinite(n) ? n >= MAX_PEOPLE : false;
   }
-  $('bkPhone').addEventListener('blur', phoneHint);
-  $('bkPhone').addEventListener('input', () => {
-    if(phoneOk()) $('phoneHint').hidden = true;
+  function setPeopleValue(next){
+    const n = Math.max(1, Math.min(MAX_PEOPLE, next));
+    $('bkPeople').value = String(n);
+    touched.people = true;
+    validateField('people', {force:true});
+    syncPeopleStepper();
     update();
+  }
+  $('peopleMinus').addEventListener('click', () => {
+    const raw = $('bkPeople').value.trim();
+    const n = /^\d+$/.test(raw) ? Number(raw) : 2;
+    setPeopleValue(n - 1);
   });
-  ['bkName','bkEmail','bkPeople','bkNotes'].forEach(id => $(id).addEventListener('input', update));
+  $('peoplePlus').addEventListener('click', () => {
+    const raw = $('bkPeople').value.trim();
+    const n = /^\d+$/.test(raw) ? Number(raw) : 2;
+    setPeopleValue(n + 1);
+  });
+
+  function bindField(key, id, events){
+    const el = $(id);
+    events.forEach(evt => el.addEventListener(evt, () => {
+      if(evt === 'focusin'){
+        liveFocus = key;
+        if(detailsMode !== 'submit') detailsMode = 'blur';
+      }
+      if(evt === 'focusout'){
+        touched[key] = true;
+        liveFocus = null;
+        detailsMode = detailsMode || 'blur';
+        validateField(key, {force:true});
+        if(key === 'people') syncPeopleStepper();
+        update();
+        return;
+      }
+      // while focused (or after submit), revalidate this field on every change
+      if(liveFocus === key || detailsMode === 'submit' || touched[key]){
+        validateField(key, {force: liveFocus === key || detailsMode === 'submit'});
+      } else if(detailsMode === 'blur' && touched[key]){
+        validateField(key, {force:true});
+      }
+      if(key === 'people') syncPeopleStepper();
+      update();
+    }));
+  }
+
+  bindField('name', 'bkName', ['focusin','input','focusout']);
+  bindField('phone', 'bkPhone', ['focusin','input','focusout']);
+  bindField('email', 'bkEmail', ['focusin','input','change','focusout']);
+  bindField('people', 'bkPeople', ['focusin','input','change','focusout']);
+  bindField('notes', 'bkNotes', ['focusin','input','focusout']);
+  syncPeopleStepper();
 
   function scrollToBlock(id){
     const el = $(id);
@@ -1054,16 +1265,15 @@
   }
 
   $('bkAction').addEventListener('click', () => {
+    detailsMode = 'submit';
+    validateDetails(true);
     const v = validateAll();
     if(v.ok){ submitBooking(); return; }
     $('bkNote').textContent = v.msg;
     if(v.where === 'packages'){ scrollToBlock('packages'); return; }
     scrollToBlock(v.where);
     if(v.where === 'details'){
-      setTimeout(() => {
-        if(!$('bkName').value.trim()) $('bkName').focus({preventScroll:true});
-        else $('bkPhone').focus({preventScroll:true});
-      }, 450);
+      setTimeout(() => { focusFirstInvalidDetail(); }, 450);
     }
   });
 
@@ -1078,7 +1288,7 @@
       date: state.date ? niceDate(state.date) : '',
       time: state.hour !== null ? timeText() : '',
       duration: durText(),
-      people: $('bkPeople').value.trim() || '',
+      people: (function(){ const r=$('bkPeople').value.trim(); return /^\d+$/.test(r)?String(Number(r)):r; })(),
       name: $('bkName').value.trim(),
       phone: $('bkPhone').value.trim(),
       email: $('bkEmail').value.trim(),
