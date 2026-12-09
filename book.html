@@ -1170,6 +1170,14 @@
   }
   function hideBlock(el){ if(!el.hidden) el.hidden = true; }
 
+  function detailsInteracted(){
+    return detailsMode === 'submit' || touched.name || touched.phone || touched.email || touched.people || touched.notes
+      || dirty.name || dirty.phone || dirty.email || dirty.people || dirty.notes;
+  }
+  function detailsErrorsVisible(){
+    return detailsMode === 'submit' || touched.name || touched.phone || touched.email || touched.people || touched.notes;
+  }
+
   function update(){
     if(state.submitted) return; // thank-you state ke baad form updates band
     const p = pkg(), t = totals(), v = validateAll();
@@ -1192,7 +1200,13 @@
     btn.textContent = v.ok ? 'Submit booking request' : v.cta;
     btn.classList.toggle('is-ready', !!v.ok);
     btn.classList.toggle('is-pending', !v.ok);
-    $('bkNote').textContent = v.ok ? 'We’ll save your details and our team will contact you shortly.' : v.msg;
+    let note = v.ok ? 'We’ll save your details and our team will contact you shortly.' : v.msg;
+    // Keep the note non-aggressive until the user has actually blurred an invalid
+    // field or attempted submit (typing alone shouldn't surface error messages).
+    if(!v.ok && v.where === 'details' && !detailsErrorsVisible()){
+      note = 'Add your details to reserve this slot. We’ll confirm the booking on WhatsApp/call.';
+    }
+    $('bkNote').textContent = note;
   }
 
   function syncPeopleStepper(){
@@ -1220,26 +1234,36 @@
     setPeopleValue(n + 1);
   });
 
+  const dirty = {name:false, phone:false, email:false, people:false, notes:false};
+
   function bindField(key, id, events){
     const el = $(id);
     events.forEach(evt => el.addEventListener(evt, () => {
       if(evt === 'focusin'){
         liveFocus = key;
-        if(detailsMode !== 'submit') detailsMode = 'blur';
+        return; // never mark touched / show errors on focus alone
       }
+
       if(evt === 'focusout'){
-        touched[key] = true;
         liveFocus = null;
-        detailsMode = detailsMode || 'blur';
-        validateField(key, {force:true});
+        // Show error on blur only if the user actually interacted (typed/changed)
+        // or the form was already submitted.
+        if(detailsMode === 'submit' || dirty[key]){
+          touched[key] = true;
+          detailsMode = (detailsMode === 'submit') ? 'submit' : 'blur';
+          validateField(key, {force:true});
+        }
         if(key === 'people') syncPeopleStepper();
         update();
         return;
       }
-      // while focused (or after submit), revalidate this field on every change
-      if(liveFocus === key || detailsMode === 'submit' || touched[key]){
-        validateField(key, {force: liveFocus === key || detailsMode === 'submit'});
-      } else if(detailsMode === 'blur' && touched[key]){
+
+      // input/change = real interaction
+      dirty[key] = true;
+      if(detailsMode !== 'submit') detailsMode = 'blur';
+      // Live re-check only after the field has been touched/submitted,
+      // so errors clear immediately as the user fixes them (but don't appear on first keystroke).
+      if(touched[key] || detailsMode === 'submit'){
         validateField(key, {force:true});
       }
       if(key === 'people') syncPeopleStepper();
