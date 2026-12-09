@@ -370,17 +370,18 @@
   .form-grid input::placeholder,.form-grid textarea::placeholder{color:#7E6E60}
   .form-grid input:hover,.form-grid textarea:hover{border-color:rgba(255,255,255,.22)}
   .form-grid input:focus,.form-grid textarea:focus{outline:none;border-color:rgba(255,106,43,.65);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(255,106,43,.12)}
-  .form-grid input.is-invalid,.form-grid textarea.is-invalid{border-color:rgba(255,122,106,.85);background:rgba(255,122,106,.04);box-shadow:0 0 0 3px rgba(255,122,106,.10)}
-  .form-grid input.is-invalid:focus,.form-grid textarea.is-invalid:focus{border-color:rgba(255,122,106,.95);box-shadow:0 0 0 3px rgba(255,122,106,.14)}
+  .form-grid input.is-invalid,.form-grid textarea.is-invalid{border-color:#FF7A6A;background:rgba(255,122,106,.07);box-shadow:0 0 0 3px rgba(255,122,106,.18)}
+  .form-grid input.is-invalid:focus,.form-grid textarea.is-invalid:focus,.form-grid input.is-invalid:focus-visible,.form-grid textarea.is-invalid:focus-visible{outline:none;border-color:#FF8E7E;background:rgba(255,122,106,.09);box-shadow:0 0 0 3px rgba(255,122,106,.26)}
   .form-grid .hint{color:#FF9E7A;font-weight:500;font-size:.76rem}
-  .field-error{min-height:1.1em;margin-top:2px;color:#FF9E8A;font-size:.74rem;line-height:1.45;font-weight:500}
+  .form-grid .field{min-width:0}
+  .field-error{display:block;width:100%;min-height:1.15em;margin-top:2px;color:#FFB4A6;font-size:.76rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
   .field-error:empty{min-height:0;margin-top:0}
   /* Number stepper (theme-matched, hides native spinners) */
   .num-stepper{display:flex;align-items:stretch;width:100%;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.03);transition:border-color .18s,box-shadow .18s,background .18s}
   .num-stepper:hover{border-color:rgba(255,255,255,.22)}
   .num-stepper:focus-within{border-color:rgba(255,106,43,.65);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(255,106,43,.12)}
-  .num-stepper.is-invalid{border-color:rgba(255,122,106,.85);background:rgba(255,122,106,.04);box-shadow:0 0 0 3px rgba(255,122,106,.10)}
-  .num-stepper.is-invalid:focus-within{border-color:rgba(255,122,106,.95);box-shadow:0 0 0 3px rgba(255,122,106,.14)}
+  .num-stepper.is-invalid{border-color:#FF7A6A;background:rgba(255,122,106,.07);box-shadow:0 0 0 3px rgba(255,122,106,.18)}
+  .num-stepper.is-invalid:focus-within{border-color:#FF8E7E;box-shadow:0 0 0 3px rgba(255,122,106,.26)}
   .num-stepper input{flex:1 1 auto;min-width:0;width:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;padding:12px 8px;font:600 16px var(--font-body);color:#F5ECE3;-moz-appearance:textfield;appearance:textfield}
   .num-stepper input:hover,.num-stepper input:focus,.num-stepper input.is-invalid{border:0;box-shadow:none;background:transparent}
   .num-stepper input::-webkit-outer-spin-button,.num-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -1032,6 +1033,7 @@
 
   const MAX_PEOPLE = 20;
   const NOTES_MAX = 500;
+  let detailsTouched = false; // becomes true after the user edits any details field
 
   function nameError(v){
     const t = v.trim().replace(/\s+/g, ' ');
@@ -1049,6 +1051,21 @@
     if(d.length === 11 && d.startsWith('0')) d = d.slice(1);
     if(d.length === 12 && d.startsWith('91')) d = d.slice(2);
     return d;
+  }
+
+  // Clamp a typed/pasted phone value to at most 10 mobile digits. Strips
+  // separators, a leading trunk 0 and a country code 91 when present.
+  function clampPhoneDigits(raw){
+    let d = String(raw).replace(/\D/g, '');
+    const t = String(raw).trim();
+    const intlTyped = /^\+/.test(t) || /^91[\s-]/.test(t);
+    let guard = 0;
+    while(d.length > 10 && guard++ < 3){
+      if(d.startsWith('0')){ d = d.slice(1); continue; }
+      if(d.startsWith('91') && (intlTyped || d.length >= 12)){ d = d.slice(2); continue; }
+      break;
+    }
+    return d.slice(0, 10);
   }
   function phoneError(v){
     const raw = v.trim();
@@ -1178,7 +1195,10 @@
     const detailsWasHidden = detailsEl.hidden;
     if(p && state.date && state.hour !== null) showBlock(detailsEl); else hideBlock(detailsEl);
     // When the details section first appears it must be completely neutral.
-    if(detailsWasHidden && !detailsEl.hidden) clearDetailsErrors();
+    if(detailsWasHidden && !detailsEl.hidden){
+      clearDetailsErrors();
+      detailsTouched = false;
+    }
     $('sumName').textContent = p ? p.name : 'Choose a package';
     $('sumName').classList.toggle('muted', !p);
     $('sumTag').textContent = p ? p.tag : 'Studio booking';
@@ -1193,7 +1213,11 @@
     $('sumRows').innerHTML = rows.map(r=>'<div class="summary-row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
     $('barTotal').textContent = inr(t.total);
     const btn = $('bkAction');
-    btn.textContent = v.ok ? 'Submit booking request' : v.cta;
+    let cta;
+    if(v.ok) cta = 'Submit booking request';
+    else if(v.where === 'details') cta = detailsTouched ? 'Submit booking request' : 'Add your details';
+    else cta = v.cta;
+    btn.textContent = cta;
     btn.classList.toggle('is-ready', !!v.ok);
     btn.classList.toggle('is-pending', !v.ok);
     // Summary note stays neutral/action-focused; never shows field-specific errors before submit.
@@ -1213,6 +1237,7 @@
   function setPeopleValue(next){
     const n = Math.max(1, Math.min(MAX_PEOPLE, next));
     $('bkPeople').value = String(n);
+    detailsTouched = true;
     // Submit-only validation: no errors shown on stepper click; keep UI in sync.
     clearFieldError('people');
     syncPeopleStepper();
@@ -1229,20 +1254,31 @@
     setPeopleValue(n + 1);
   });
 
+  function clampPhoneInput(){
+    const el = $('bkPhone');
+    const raw = el.value;
+    const clamped = clampPhoneDigits(raw);
+    if(clamped === raw) return;
+    const pos = el.selectionStart == null ? raw.length : el.selectionStart;
+    const digitsBefore = raw.slice(0, pos).replace(/\D/g, '').length;
+    el.value = clamped;
+    const nextPos = Math.min(digitsBefore, clamped.length);
+    try { el.setSelectionRange(nextPos, nextPos); } catch(err) {}
+  }
+
   // Submit-only validation: keep fields clean on load/blur/input; clear stale
   // submit errors as the user edits, without rendering new ones until submit.
   ['bkName','bkPhone','bkEmail','bkPeople','bkNotes'].forEach(id => {
     const key = {bkName:'name',bkPhone:'phone',bkEmail:'email',bkPeople:'people',bkNotes:'notes'}[id];
-    $(id).addEventListener('input', () => {
+    const onChange = () => {
+      if(key === 'phone') clampPhoneInput();
+      detailsTouched = true;
       clearFieldError(key);
       if(key === 'people') syncPeopleStepper();
       update();
-    });
-    $(id).addEventListener('change', () => {
-      clearFieldError(key);
-      if(key === 'people') syncPeopleStepper();
-      update();
-    });
+    };
+    $(id).addEventListener('input', onChange);
+    $(id).addEventListener('change', onChange);
   });
   syncPeopleStepper();
 
@@ -1259,22 +1295,16 @@
   $('bkAction').addEventListener('click', () => {
     const v = validateAll();
 
-    // All checks pass -> this is a real submission attempt.
-    if(v.ok){
-      if(!validateDetails()){
-        $('bkNote').textContent = 'Please fix the highlighted fields, then submit your booking request.';
-        scrollToBlock('details');
-        setTimeout(() => { focusFirstInvalidDetail(); }, 450);
-        return;
-      }
-      clearDetailsErrors();
-      submitBooking();
+    // Earlier steps (package / schedule): guide the user there; never touch details fields.
+    if(v.where === 'packages' || v.where === 'schedule'){
+      $('bkNote').textContent = v.msg;
+      scrollToBlock(v.where);
       return;
     }
 
-    // Button is "Add your details": only reveal/scroll into the details section.
-    // Never validate, show field errors, or submit from here.
-    if(v.where === 'details'){
+    // Button is still "Add your details" (no field edited yet): only reveal,
+    // scroll to and focus the details section. Never validate or submit here.
+    if(v.where === 'details' && !detailsTouched){
       clearDetailsErrors();
       $('bkNote').textContent = 'Add your details, then submit your booking request.';
       scrollToBlock('details');
@@ -1283,10 +1313,15 @@
       return;
     }
 
-    // Earlier steps (package / schedule): guide the user there, still no field validation.
-    $('bkNote').textContent = v.msg;
-    if(v.where === 'packages'){ scrollToBlock('packages'); return; }
-    scrollToBlock(v.where);
+    // Submit mode: validate every field together, then show errors or submit.
+    if(!validateDetails()){
+      $('bkNote').textContent = 'Please fix the highlighted fields, then submit your booking request.';
+      scrollToBlock('details');
+      setTimeout(() => { focusFirstInvalidDetail(); }, 450);
+      return;
+    }
+    clearDetailsErrors();
+    submitBooking();
   });
 
   function leadPayload(){
@@ -1302,7 +1337,7 @@
       duration: durText(),
       people: (function(){ const r=$('bkPeople').value.trim(); return /^\d+$/.test(r)?String(Number(r)):r; })(),
       name: $('bkName').value.trim(),
-      phone: $('bkPhone').value.trim(),
+      phone: clampPhoneDigits($('bkPhone').value),
       email: $('bkEmail').value.trim(),
       notes: $('bkNotes').value.trim(),
       total: inr(t.total),
