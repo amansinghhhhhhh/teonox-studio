@@ -755,9 +755,12 @@
 
   const HOURS = [9,10,11,12,13,14,15,16,17,18,19,20];
   const MAX_DUR = 4;
-  /* LEAD SHEET: Google Apps Script Web App URL — submit par row Google Sheet me chali jaati hai.
-     Abhi khaali hai: URL milte hi bas yahan paste karna hai, data apne aap jaayega. */
-  let LEAD_SHEET_URL = '';
+  /* LEAD SHEET: Google Apps Script Web App (doPost) endpoint.
+     Payload fields map to the sheet columns in order:
+     timestamp → Timestamp, pkg → Package, price → Price Label, date → Date,
+     time → Start Time, duration → Duration, people → People, name → Name,
+     phone → Phone, email → Email, notes → Notes, total → Total, source → Source. */
+  let LEAD_SHEET_URL = 'https://script.google.com/macros/s/AKfycbymixzulK734nm_ETkEUSmNR_hSR_On7AxLQPG0QB7Q1L9MxricaNWmn6uXL56BhgqQ/exec';
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1066,7 +1069,10 @@
 
   function leadPayload(){
     const t = totals(), p = pkg();
+    /* Keys are kept short (pkg, price, …) so they line up with the Apps Script
+       doPost mapping, and ordered exactly like the sheet columns. */
     return {
+      timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
       pkg: p ? p.name : '',
       price: p ? p.label : '',
       date: state.date ? niceDate(state.date) : '',
@@ -1078,26 +1084,28 @@
       email: $('bkEmail').value.trim(),
       notes: $('bkNotes').value.trim(),
       total: inr(t.total),
-      source: 'book.html',
-      at: new Date().toISOString()
+      source: 'book.html'
     };
   }
 
   function sendLead(data){
-    if(!LEAD_SHEET_URL) return; // URL nahi hai to koi network call nahi
+    if(!LEAD_SHEET_URL) return;
     try{
+      /* text/plain keeps this a "simple" request, so the browser skips the
+         CORS preflight; Apps Script still receives e.postData.contents.
+         no-cors gives an opaque response, so we fire-and-forget. */
       fetch(LEAD_SHEET_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: {'Content-Type': 'text/plain;charset=utf-8'},
         body: JSON.stringify(data)
-      });
+      }).catch(() => {});
     }catch(e){}
   }
 
   function submitBooking(){
-    if(!validateAll().ok) return;
-    // sendLead(leadPayload()); // TODO: wire LEAD_SHEET_URL (Google Apps Script) before going live
+    if(!validateAll().ok) return; // package + date + start time + name + 10-digit phone
+    sendLead(leadPayload());
     const p = pkg();
     $('bkThanksRows').innerHTML = [
       ['Package', p ? p.name : '-'],
